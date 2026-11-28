@@ -36,3 +36,16 @@ SOFTWARE.
 
 Penumbra uses only its own satellite data. No flight, ship, camera, traffic, earthquake,
 FLIR, cockpit, voice/chat or API-key features from the reference are included.
+
+## apps/globe: fork of the God's Eye View framework (MIT)
+
+apps/globe is a Penumbra shell built on the framework of the MIT-licensed project
+https://github.com/bilawalsidhu/gods-eye-view (Cesium viewer and its conventions, the
+panel-rail shell pattern, bloom and atmosphere settings, and the satellite layer's
+click-select and track behaviour). Flight, ship, camera, traffic, earthquake, FLIR,
+cockpit, voice/chat, API-key UI and Google photorealistic tiles are removed. Imagery is
+Cesium's bundled offline NaturalEarthII. The reference's MIT license text and copyright
+notice are reproduced above and apply to this derived work. "God's Eye View" is not used
+in Penumbra's UI, title, metadata or URLs.
+
+Runtime libraries: CesiumJS (Apache-2.0), Vue 3 (MIT), Pinia (MIT), satellite.js (MIT).

@@ -1,0 +1,27 @@
+{
+  "name": "penumbra-globe",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Penumbra: CelesTrak satellites on a CesiumJS globe, sunlit vs eclipse, day/night terminator.",
+  "scripts": {
+    "copy:cesium": "node scripts/copy-cesium.mjs",
+    "predev": "npm run copy:cesium",
+    "dev": "vite",
+    "prebuild": "npm run copy:cesium",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "cesium": "^1.147.0",
+    "pinia": "^4.1.0",
+    "satellite.js": "^6.0.2",
+    "vue": "^3.5.46"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.11",
+    "vite": "^8.4.0",
+    "vitest": "^4.1.12"
+  }
+}
