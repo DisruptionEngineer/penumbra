@@ -1,0 +1,37 @@
+{
+  "label": "SIMULATED",
+  "orbitInput": "CelesTrak snapshot TLEs, SGP4 propagation (satellite.js)",
+  "config": {
+    "startMs": 1795737600000,
+    "stepSec": 60,
+    "hours": 6,
+    "jobCount": 40,
+    "jobWorkSteps": 10,
+    "jobWindowSteps": 60,
+    "power": {
+      "stepSec": 60,
+      "computeW": 400,
+      "solarW": 500,
+      "batteryCapWh": 200,
+      "batteryInitWh": 100
+    }
+  },
+  "satelliteCount": 16,
+  "sunlitFraction": 0.7032986111111111,
+  "sunlit": {
+    "policy": "sunlit",
+    "completed": 40,
+    "missed": 0,
+    "batteryDrawnWh": 0,
+    "solarUsedWh": 2666.666666666662,
+    "stalledSatSteps": 0
+  },
+  "naive": {
+    "policy": "naive",
+    "completed": 40,
+    "missed": 0,
+    "batteryDrawnWh": 633.3333333333333,
+    "solarUsedWh": 2033.3333333333426,
+    "stalledSatSteps": 57
+  }
+}
