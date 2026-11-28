@@ -51,6 +51,7 @@ export function simulate(
   jobs: Job[],
   power: PowerModel,
   steps: number,
+  onAssign?: (step: number, satIndex: number, jobId: string) => void,
 ): SimResult {
   const stepHours = power.stepSec / 3600;
   const loadWh = power.computeW * stepHours;
@@ -78,7 +79,10 @@ export function simulate(
 
     // Earliest-deadline-first: each eligible satellite takes at most one job.
     const assigned = new Map<number, JobState>();
-    eligible.slice(0, ready.length).forEach((satIdx, k) => assigned.set(satIdx, ready[k]));
+    eligible.slice(0, ready.length).forEach((satIdx, k) => {
+      assigned.set(satIdx, ready[k]);
+      onAssign?.(t, satIdx, ready[k].job.id);
+    });
 
     for (let i = 0; i < sats.length; i++) {
       const lit = sats[i].sunlit[t] === true;
