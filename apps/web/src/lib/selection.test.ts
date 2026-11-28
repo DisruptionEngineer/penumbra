@@ -55,6 +55,15 @@ describe("selection and track state", () => {
     const sel = selectSatellite(real);
     expect(stopTracking(sel)).toBe(sel);
   });
+
+  it("pan or reset while tracking exits track mode and keeps the selection", () => {
+    // Globe.tsx calls stopTracking from panBy and resetView, so the camera
+    // is no longer re-centred on the satellite after a manual move.
+    const tracking = toggleTracking(selectSatellite(real));
+    const panned = stopTracking(tracking);
+    expect(panned).toEqual({ selected: real, tracking: false });
+    expect(toggleTracking(panned).tracking).toBe(true);
+  });
 });
 
 describe("nearestPoint", () => {

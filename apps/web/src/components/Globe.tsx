@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { ResultsFile } from "./ResultsPanel";
 import { ResultsPanel } from "./ResultsPanel";
 import type { GlobeData } from "../lib/globe-data";
+import { stopTracking } from "../lib/selection";
 import {
   clamp,
   inverseOrthographic,
@@ -269,6 +270,16 @@ export function Globe({ data, results }: Props) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // Manual camera moves leave track mode, so the satellite no longer pulls the view back.
+  function panBy(deg: number) {
+    setView(stopTracking);
+    setCenter((c) => ({ ...c, lon: wrapDeg(c.lon + deg) }));
+  }
+  function resetView() {
+    setView(stopTracking);
+    setCenter({ lat: 15, lon: 0 });
+  }
+
   // Click selects the nearest satellite; a click on empty globe dismisses.
   function onPick(e: React.MouseEvent<HTMLCanvasElement>) {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -339,9 +350,9 @@ export function Globe({ data, results }: Props) {
           <button style={btn} onClick={() => setShowSunlit((v) => !v)}>
             {showSunlit ? "Colour: sunlit / eclipse" : "Colour: uniform"}
           </button>
-          <button style={btn} onClick={() => setCenter({ lat: 15, lon: 0 })}>Reset view</button>
-          <button style={btn} onClick={() => setCenter((c) => ({ ...c, lon: wrapDeg(c.lon - 20) }))}>◀</button>
-          <button style={btn} onClick={() => setCenter((c) => ({ ...c, lon: wrapDeg(c.lon + 20) }))}>▶</button>
+          <button style={btn} onClick={resetView}>Reset view</button>
+          <button style={btn} onClick={() => panBy(-20)}>◀</button>
+          <button style={btn} onClick={() => panBy(20)}>▶</button>
         </div>
       </header>
 
