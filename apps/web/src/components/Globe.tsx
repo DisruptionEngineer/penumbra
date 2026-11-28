@@ -24,6 +24,18 @@ import {
 import type { PointFrame } from "../lib/point-layer";
 import { glStats } from "../lib/point-layer";
 import { ProjectedPanel } from "./ProjectedPanel";
+import {
+  describeSynthetic,
+  dismiss,
+  NO_VIEW,
+  nearestPoint,
+  pickSynthetic,
+  PICK_RADIUS_PX,
+  selectSatellite,
+  terminatorPoints,
+  toggleTracking,
+  type ViewState,
+} from "../lib/selection";
 import { SyntheticLayer } from "./SyntheticLayer";
 
 interface Props {
@@ -48,7 +60,9 @@ export function Globe({ data, results }: Props) {
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [showSunlit, setShowSunlit] = useState(true);
-  const [selected, setSelected] = useState<number | null>(null);
+  const [view, setView] = useState<ViewState>(NO_VIEW);
+  const selected = view.selected?.kind === "real" ? view.selected.index : null;
+  const synthSelected = view.selected?.kind === "synthetic" ? view.selected.index : null;
   const [center, setCenter] = useState({ lat: 15, lon: 0 });
   const [size, setSize] = useState({ w: 800, h: 600 });
   const [scaleId, setScaleId] = useState<ScaleId>("real");
@@ -174,6 +188,18 @@ export function Globe({ data, results }: Props) {
     ctx.strokeStyle = "rgba(120,160,220,0.5)";
     ctx.stroke();
 
+    // Day/night boundary (terminator) as a great circle.
+    ctx.strokeStyle = "rgba(201,162,39,0.5)";
+    ctx.beginPath();
+    let inArc = false;
+    for (const q of terminatorPoints(frame.sun.latDeg, frame.sun.lonDeg, 180)) {
+      const p = orthographic(q.latDeg, q.lonDeg, center.lat, center.lon);
+      if (!p.visible) { inArc = false; continue; }
+      const { sx, sy } = toScreen(p.x, p.y);
+      if (!inArc) { ctx.moveTo(sx, sy); inArc = true; } else ctx.lineTo(sx, sy);
+    }
+    ctx.stroke();
+
     // Satellites. In PROJECTED mode the GPU layer draws the synthetic set instead, so skip real dots.
     const dots: Dot[] = [];
     if (synthetic) {
@@ -219,17 +245,53 @@ export function Globe({ data, results }: Props) {
     radiusCss: Math.min(size.w, size.h) * 0.42,
   };
 
+  // Track target: the sub-satellite point of the selected satellite at the current step.
+  const synthInfo =
+    synthSelected !== null && syntheticSet
+      ? describeSynthetic(syntheticSet, synthSelected, pointFrame.tS, pointFrame.gmst, pointFrame.sun)
+      : null;
+  const realSub = selected !== null ? frame.sats[selected] : null;
+  const trackLat = view.tracking ? (synthInfo?.latDeg ?? realSub?.latDeg ?? null) : null;
+  const trackLon = view.tracking ? (synthInfo?.lonDeg ?? realSub?.lonDeg ?? null) : null;
+  useEffect(() => {
+    if (trackLat === null || trackLon === null) return;
+    setCenter((c) =>
+      Math.abs(c.lat - trackLat) < 1e-6 && Math.abs(c.lon - trackLon) < 1e-6 ? c : { lat: trackLat, lon: trackLon },
+    );
+  }, [trackLat, trackLon]);
+
+  // Esc leaves track mode, then clears the selection.
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setView(dismiss);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  // Click selects the nearest satellite; a click on empty globe dismisses.
   function onPick(e: React.MouseEvent<HTMLCanvasElement>) {
     const rect = e.currentTarget.getBoundingClientRect();
     const mx = e.clientX - rect.left;
     const my = e.clientY - rect.top;
-    let best: { sat: number; d: number } | null = null;
-    for (const d of dotsRef.current) {
-      if (!d.visible) continue;
-      const dist = Math.hypot(d.x - mx, d.y - my);
-      if (dist <= 10 && (!best || dist < best.d)) best = { sat: d.sat, d: dist };
+    const realHit = nearestPoint(
+      dotsRef.current.map((d) => ({ x: d.x, y: d.y, visible: d.visible, index: d.sat })),
+      mx,
+      my,
+      PICK_RADIUS_PX,
+    );
+    if (realHit !== null) return setView(selectSatellite({ kind: "real", index: realHit }));
+    if (synthetic && syntheticSet) {
+      const hit = pickSynthetic(
+        syntheticSet,
+        { tS: pointFrame.tS, gmst: pointFrame.gmst, sun: pointFrame.sun, basis: pointFrame.basis },
+        { cx: size.w / 2, cy: size.h / 2, radius: pointFrame.radiusCss },
+        mx,
+        my,
+      );
+      if (hit !== null) return setView(selectSatellite({ kind: "synthetic", index: hit }));
     }
-    setSelected(best ? best.sat : null);
+    setView(dismiss);
   }
 
   const selName = selected !== null ? data.tles[selected]?.name : null;
@@ -313,7 +375,17 @@ export function Globe({ data, results }: Props) {
           </>
         )}
         <h2 style={{ fontSize: 15, margin: "0 0 6px" }}>Satellite</h2>
-        {selName ? (
+        <button style={btn} disabled={view.selected === null} onClick={() => setView(toggleTracking)}>
+          {view.tracking ? "Stop tracking" : "Track"}
+        </button>
+        {synthInfo ? (
+          <div style={{ fontSize: 13, lineHeight: 1.6, marginTop: 6 }}>
+            <div><strong>Synthetic satellite {synthSelected}</strong></div>
+            <div>Altitude: {synthInfo.altKm.toFixed(0)} km · Inclination: {synthInfo.incDeg.toFixed(1)}°</div>
+            <div>Sunlit at this time: {synthInfo.lit ? "yes" : "no (eclipse)"}</div>
+            <div>Sub-satellite point: {synthInfo.latDeg.toFixed(1)}°, {synthInfo.lonDeg.toFixed(1)}°</div>
+          </div>
+        ) : selName ? (
           <div style={{ fontSize: 13, lineHeight: 1.6 }}>
             <div><strong>{selName}</strong></div>
             <div>Sunlit at this time: {selLit ? "yes" : "no (eclipse)"}</div>
