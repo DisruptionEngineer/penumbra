@@ -1,38 +1,42 @@
-# Globe UI interaction model
+# Globe UI
 
-Scope: the Penumbra globe (apps/web).
+Scope: the Penumbra globe in apps/globe (CesiumJS 3D globe, Vue 3, Pinia, Vite). The earlier 2D canvas in apps/web is not described here.
 
-## Layers drawn on the canvas
+## Base
 
-- Day/night shaded disk: per-pixel shading from the Sun direction.
-- Lat/lon graticule: lines every 30 degrees. Always on, not toggleable.
-- Disk outline: always on.
-- Day/night terminator: a great circle drawn from the Sun direction. Always on, not toggleable.
-- Satellite dots (Real snapshot only): sunlit or eclipsed, coloured by the colour toggle.
-- Synthetic points (PROJECTED scale): drawn by the GPU point layer; real dots are hidden.
+- A CesiumJS 3D globe with the bundled offline NaturalEarthII imagery. No Ion token, no API keys, no Google tiles.
+- Lighting, atmosphere and bloom are on. The camera opens at 22,000 km over 0, 20.
+- The panel rail is at the top left. On narrow screens it moves to the bottom.
 
-There is no orbit layer. Orbit paths are not drawn.
+## Layers (rail: Layers)
 
-## Toggles
+- Real snapshot: CelesTrak satellites propagated with satellite.js, coloured sunlit (gold) or eclipse (slate). On by default.
+- Synthetic (PROJECTED): a seeded synthetic constellation drawn as a Cesium PointPrimitiveCollection. Off by default. Labelled PROJECTED.
+- Terminator: the day/night great circle. On by default.
 
-- Scale: Real snapshot, 10k, 100k, 1M. Real snapshot is the default. The synthetic scales are labelled PROJECTED.
-- Colour: sunlit / eclipse, or uniform. Affects the real satellite dots only.
+## Scale (rail: Scale)
+
+- Real snapshot (default), 10k, 100k, 1M. Choosing a synthetic scale turns the Synthetic layer on.
+- Synthetic scales come from fitted shells of the real snapshot. They are not tracked satellites and are labelled PROJECTED.
 
 ## Selection and tracking
 
-- Click a satellite (real or synthetic) to select it. The info panel opens. Selecting does not start tracking.
-- Press Track to follow the selected satellite. The camera stays centred on it as it moves.
-- Esc or a click on empty globe leaves track mode first and keeps the selection. A second Esc or empty click clears the selection.
+- Click a real satellite to select it. The selection card opens. Selecting does not start tracking.
+- Track follows the selected satellite. Deselect clears the selection and leaves track mode.
+- Synthetic points are not pickable.
 
-## Pan and Reset while tracking (decision)
+## Comparison panel (rail: Sunlit-aware vs naive)
 
-Pan (◀ / ▶) and Reset view exit track mode explicitly and keep the current selection. They do not snap back to the satellite.
+- Numbers come from data/results.json, copied from apps/web/data/results.json, and are shown as-is.
+- Badged SIMULATED. Covers jobs completed and missed, battery energy drawn, solar energy used, and stalled satellite-steps.
 
-Reason: the track effect re-centres only when the satellite's sub-point changes. Relying on that effect meant a manual pan or reset was overridden on the next satellite step. An explicit exit is deterministic.
+## Performance readout (rail: Synthetic update cost)
 
-To follow the satellite again, press Track.
+- Shows the CPU time of the last synthetic point update, with the point count, labelled PROJECTED.
+- Frame rate is not measured. The headless browser used for verification did not run animation frames, so no fps figure is reported.
 
-## Other
+## Not in this UI
 
-- The scale control drives synthetic data; synthetic values are labelled PROJECTED.
+- Flights, ships, cameras, traffic, earthquakes, FLIR, cockpit, voice or chat, and any API-key UI.
+- Google photorealistic tiles and any server-side proxy that needs keys.
 - Third-party license and trademark notices: see THIRD_PARTY_NOTICES.md.

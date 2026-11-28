@@ -49,3 +49,9 @@ notice are reproduced above and apply to this derived work. "God's Eye View" is 
 in Penumbra's UI, title, metadata or URLs.
 
 Runtime libraries: CesiumJS (Apache-2.0), Vue 3 (MIT), Pinia (MIT), satellite.js (MIT).
+
+## Runtime libraries used by apps/globe
+
+- CesiumJS (Apache-2.0): 3D globe, primitives and the bundled NaturalEarthII imagery.
+- satellite.js (MIT): SGP4 propagation of the CelesTrak snapshot.
+- Vue 3 (MIT), Pinia (MIT).

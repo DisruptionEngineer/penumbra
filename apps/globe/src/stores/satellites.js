@@ -1,12 +1,21 @@
 import { defineStore } from "pinia";
+import { SCALE_PRESETS } from "../lib/scale.js";
 
-/** Selection and track state for satellites on the globe. */
+/**
+ * Selection, track, layer and scale state for the globe.
+ * Layers: real snapshot, synthetic (PROJECTED), terminator. Scale applies to the synthetic layer.
+ */
 export const useSatelliteStore = defineStore("satellites", {
   state: () => ({
     selectedName: null,
     tracking: false,
-    showTerminator: true,
+    layers: { real: true, synthetic: false, terminator: true },
+    scaleId: "real",
+    scaleChoices: SCALE_PRESETS,
     railOpen: true,
+    synthUpdateMs: null,
+    synthCount: 0,
+    synthLit: 0,
   }),
   actions: {
     select(name) {
@@ -21,6 +30,14 @@ export const useSatelliteStore = defineStore("satellites", {
     },
     stopTrack() {
       this.tracking = false;
+    },
+    setScale(id) {
+      this.scaleId = id;
+      // A synthetic scale only makes sense with the synthetic layer on.
+      if (id !== "real") this.layers.synthetic = true;
+    },
+    setLayer(name, on) {
+      this.layers[name] = on;
     },
   },
 });
