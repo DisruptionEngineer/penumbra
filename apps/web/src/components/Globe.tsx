@@ -13,6 +13,18 @@ import {
   sunDot,
   type LatLon,
 } from "../lib/geo";
+import { DEFAULT_POWER, projectMetrics } from "../lib/extrapolate";
+import { isSynthetic, presetById, SCALE_PRESETS, SYNTHETIC_SEED, type ScaleId } from "../lib/scale";
+import {
+  fitShells,
+  generateSynthetic,
+  viewBasis,
+  type SyntheticSet,
+} from "../lib/synthetic-shell";
+import type { PointFrame } from "../lib/point-layer";
+import { glStats } from "../lib/point-layer";
+import { ProjectedPanel } from "./ProjectedPanel";
+import { SyntheticLayer } from "./SyntheticLayer";
 
 interface Props {
   data: GlobeData;
@@ -39,9 +51,32 @@ export function Globe({ data, results }: Props) {
   const [selected, setSelected] = useState<number | null>(null);
   const [center, setCenter] = useState({ lat: 15, lon: 0 });
   const [size, setSize] = useState({ w: 800, h: 600 });
+  const [scaleId, setScaleId] = useState<ScaleId>("real");
   const dotsRef = useRef<Dot[]>([]);
 
   const date = new Date(data.startMs + step * data.stepSec * 1000);
+
+  // PROJECTED scale: a seeded synthetic constellation. Real snapshot stays the default and is tracked.
+  const preset = presetById(scaleId);
+  const synthetic = isSynthetic(preset);
+  const shells = useMemo(() => fitShells(data.tles), [data.tles]);
+  const syntheticSet: SyntheticSet | null = useMemo(() => {
+    if (!synthetic) return null;
+    const t0 = performance.now();
+    const set = generateSynthetic(shells, preset.count, SYNTHETIC_SEED);
+    glStats.generateMs = performance.now() - t0;
+    return set;
+  }, [synthetic, shells, preset.count]);
+  const sunDeclRad = Math.asin(data.sunEci[3 * step + 2]);
+  const projected = useMemo(
+    () => (syntheticSet ? projectMetrics(shells, syntheticSet.count, sunDeclRad, DEFAULT_POWER) : null),
+    [syntheticSet, shells, sunDeclRad],
+  );
+  const sunEciNow: [number, number, number] = [
+    data.sunEci[3 * step],
+    data.sunEci[3 * step + 1],
+    data.sunEci[3 * step + 2],
+  ];
 
   // Precomputed on the server: sub-satellite points and sub-solar point for this step.
   const frame = useMemo(
@@ -59,6 +94,12 @@ export function Globe({ data, results }: Props) {
     const id = window.setInterval(() => setStep((s) => (s + 1) % data.steps), PLAY_MS);
     return () => window.clearInterval(id);
   }, [playing, data.steps]);
+
+  // ?scale=real|10k|100k|1m selects the preset on load (used by scripts/bench-1m.mjs).
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("scale");
+    if (requested && SCALE_PRESETS.some((p) => p.id === requested)) setScaleId(requested as ScaleId);
+  }, []);
 
   useEffect(() => {
     const el = hostRef.current;
@@ -133,8 +174,12 @@ export function Globe({ data, results }: Props) {
     ctx.strokeStyle = "rgba(120,160,220,0.5)";
     ctx.stroke();
 
-    // Satellites.
+    // Satellites. In PROJECTED mode the GPU layer draws the synthetic set instead, so skip real dots.
     const dots: Dot[] = [];
+    if (synthetic) {
+      dotsRef.current = dots;
+      return;
+    }
     frame.sats.forEach((ll, i) => {
       if (!ll) return;
       const p = orthographic(ll.latDeg, ll.lonDeg, center.lat, center.lon);
@@ -162,7 +207,17 @@ export function Globe({ data, results }: Props) {
       }
     });
     dotsRef.current = dots;
-  }, [frame, step, center, size, showSunlit, selected, data.sunlit, placed]);
+  }, [frame, step, center, size, showSunlit, selected, data.sunlit, placed, synthetic]);
+
+  const pointFrame: PointFrame = {
+    tS: step * data.stepSec,
+    gmst: data.gmst[step],
+    sun: sunEciNow,
+    basis: viewBasis(center.lat, center.lon),
+    widthCss: size.w,
+    heightCss: size.h,
+    radiusCss: Math.min(size.w, size.h) * 0.42,
+  };
 
   function onPick(e: React.MouseEvent<HTMLCanvasElement>) {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -192,6 +247,7 @@ export function Globe({ data, results }: Props) {
           style={{ width: "100%", height: "100%", cursor: "crosshair", display: "block" }}
           aria-label="Orbit globe"
         />
+        {syntheticSet && <SyntheticLayer set={syntheticSet} frame={pointFrame} />}
       </div>
 
       <header style={panel({ top: 12, left: 12 })}>
@@ -199,6 +255,24 @@ export function Globe({ data, results }: Props) {
         <div style={{ color: "#9fb0c8", fontSize: 12, marginTop: 2 }}>
           Orbit data: CelesTrak snapshot, SGP4 via satellite.js. Scheduling and power figures are simulated.
         </div>
+        <div style={{ marginTop: 8, display: "flex", gap: 6, flexWrap: "wrap" }} role="group" aria-label="Scale">
+          {SCALE_PRESETS.map((p) => (
+            <button
+              key={p.id}
+              style={p.id === scaleId ? { ...btn, borderColor: "#c9a227", color: "#c9a227" } : btn}
+              aria-pressed={p.id === scaleId}
+              data-scale={p.id}
+              onClick={() => setScaleId(p.id)}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+        {synthetic && (
+          <div style={{ color: "#c9a227", fontSize: 12, marginTop: 4 }}>
+            PROJECTED, not tracked: {preset.count.toLocaleString("en-US")} synthetic satellites
+          </div>
+        )}
         <div style={{ marginTop: 8, display: "flex", gap: 6, flexWrap: "wrap" }}>
           <button style={btn} onClick={() => setShowSunlit((v) => !v)}>
             {showSunlit ? "Colour: sunlit / eclipse" : "Colour: uniform"}
@@ -226,12 +300,18 @@ export function Globe({ data, results }: Props) {
           </span>
         </div>
         <div style={{ fontSize: 12, color: "#9fb0c8", marginTop: 4 }}>
-          Sunlit now: {litNow} / {data.tles.length} · Placements now: {placed.size} · Sun at {frame.sun.latDeg.toFixed(1)}°,{" "}
+          {synthetic ? "Real snapshot paused in PROJECTED mode" : `Sunlit now: ${litNow} / ${data.tles.length}`} · Placements now: {placed.size} · Sun at {frame.sun.latDeg.toFixed(1)}°,{" "}
           {frame.sun.lonDeg.toFixed(1)}°
         </div>
       </footer>
 
       <aside style={panel({ top: 12, right: 12, width: 320, maxHeight: "calc(100vh - 220px)", overflowY: "auto" })}>
+        {syntheticSet && projected && (
+          <>
+            <ProjectedPanel count={syntheticSet.count} metrics={projected} power={DEFAULT_POWER} />
+            <hr style={{ borderColor: "#223", margin: "12px 0" }} />
+          </>
+        )}
         <h2 style={{ fontSize: 15, margin: "0 0 6px" }}>Satellite</h2>
         {selName ? (
           <div style={{ fontSize: 13, lineHeight: 1.6 }}>
