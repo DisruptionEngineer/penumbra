@@ -62,7 +62,7 @@ const batteryLoadsRange = computed(
         </h1>
 
         <p class="hero-lede">
-          SpaceX has FCC authority for 1,000,000 Starmind satellites in six orbital shells.
+          SpaceX has FCC authority for up to 1,000,000 Starmind satellites in six orbital shells.
           We modeled the sunlight those shells actually get in 2027. At 210 kW of solar each,
           a 175 GW fleet cannot hold its promise. At 300 kW, it can — if the compute follows
           the sun.
@@ -259,6 +259,7 @@ const batteryLoadsRange = computed(
                 <li>Not measured on orbit, and not a SpaceX forecast. All fleet figures are SIMULATED.</li>
                 <li>No thermal transients, radiator view factors, array degradation, radiation, laser topology or latency, ground downlinks, failures, or survival loads.</li>
                 <li>Mass is not in the capacity arithmetic. At 75 kW/ton, 300 kW is ~4.0 t; 400 kW needs better cells or more mass. The kW model is necessary, not sufficient.</li>
+                <li>The full 1,000,000-satellite authorization is treated as present throughout 2027. This is a full-fleet design envelope, not a deployment forecast; the first FCC milestone is 2033.</li>
                 <li>SpaceX has not published per-shell counts, exact local times, or how compute scales with the 300–400 kW array. Those are explicit model choices.</li>
                 <li>No claim that Starmind lacks a scheduler, or that its engineers have not considered sunlight. This is an open policy testbed.</li>
               </ul>
