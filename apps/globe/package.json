@@ -6,14 +6,19 @@
   "description": "Penumbra: CelesTrak satellites on a CesiumJS globe, sunlit vs eclipse, day/night terminator.",
   "scripts": {
     "copy:cesium": "node scripts/copy-cesium.mjs",
-    "predev": "npm run copy:cesium",
+    "predev": "npm run copy:cesium && npm run copy:model",
     "dev": "vite",
-    "prebuild": "npm run copy:cesium",
+    "prebuild": "npm run copy:cesium && npm run copy:model",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "copy:model": "cp src/data/model.json public/model.json",
+    "build:model": "node scripts/build-model.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^6.0.2",
+    "@fontsource/ibm-plex-mono": "^6.0.2",
+    "@fontsource/instrument-serif": "^6.0.1",
     "cesium": "^1.147.0",
     "pinia": "^4.1.0",
     "satellite.js": "^6.0.2",

@@ -1,0 +1,51 @@
+{
+  "label": "SIMULATED / PROJECTED",
+  "baseline": "2027 Sun; circular orbits; cylindrical shadow; 30deg uniform RAAN; SSO 06:00/18:00 anchors, continuous uniform +-10deg LTAN spread; shell 4 corrected to SSO 98.263deg; 10-min grid; 1M model sats (arXiv allocation).",
+  "fleet_sunlit_pct": {
+    "mean": 82.024,
+    "min": 79.798,
+    "worst_day": "2027-12-21",
+    "worst_day_mean": 79.798,
+    "max": 83.408,
+    "max_day": "2027-08-16",
+    "mean_sunlit_count": 820240,
+    "min_sunlit_count": 797983
+  },
+  "per_shell_mean_sunlit_pct": {
+    "1": 64.601,
+    "2": 94.926,
+    "3": 66.374,
+    "4": 96.392,
+    "5": 68.998,
+    "6": 98.103
+  },
+  "firm_no_battery_gw": {
+    "210": 139.65,
+    "300": 199.5,
+    "400_uncapped": 265.99,
+    "400_capped_250": 199.5
+  },
+  "avg_compute_gw": {
+    "210": 143.54,
+    "300": 205.06,
+    "400_uncapped": 273.41,
+    "400_capped_250": 205.06
+  },
+  "headroom_vs_175gw_min_gw": {
+    "210": -35.35,
+    "300": 24.5,
+    "400_uncapped": 90.99,
+    "400_capped_250": 24.5
+  },
+  "battery": {
+    "basis": "full fleet; each satellite holds 175 kW through its own worst 2027 eclipse; 80% usable DoD; pack-level 200/250 Wh/kg; 100 t Starship payload; pack only",
+    "usable_gwh_175": 79.38,
+    "nameplate_gwh_175_80pct": 99.22,
+    "mass_kt_200": 496.1,
+    "mass_kt_250": 396.9,
+    "starship_100t_200": 4961,
+    "starship_100t_250": 3969,
+    "usable_gwh_250peak": 113.4
+  },
+  "array_threshold_kw": 263.2
+}

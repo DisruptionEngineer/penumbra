@@ -1,0 +1,1566 @@
+{
+  "meta": {
+    "title": "Starmind orbital sunlight / energy audit (SIMULATED/PROJECTED)",
+    "generated": "2027-01-01T00:00:00Z solar year; 10-minute grid; 2026-12-31 audit",
+    "sources": "FCC DA 26-1384 (28 Dec 2026, reissue of DA 26-1273), arXiv:2612.18584; 210 kW array / 250 kW peak / 175 kW average compute: SpaceX AI1 via Wikipedia/arXiv; 300-400 kW: Musk X post 30 Dec 2026 via Yahoo Finance.",
+    "labels": "All orbit/sunlight/power numbers are SIMULATED / PROJECTED, not measured.",
+    "note": "Cylindrical shadow baseline; conical-umbra check provided. Circular orbits only; no J2 short-period effects; no penumbra partial power."
+  },
+  "shells": [
+    {
+      "id": "1",
+      "alt_lo": 550.0,
+      "alt_hi": 568.0,
+      "inc_lo": 26.0,
+      "inc_hi": 32.0,
+      "alt": 559.0,
+      "inc": 29.0,
+      "N": 83414,
+      "kind": "30deg",
+      "label": "550-568 km, 26-32 deg"
+    },
+    {
+      "id": "2",
+      "alt_lo": 565.0,
+      "alt_hi": 585.0,
+      "inc_lo": 97.7,
+      "inc_hi": 97.7,
+      "alt": 575.0,
+      "inc": 97.7,
+      "N": 83414,
+      "kind": "sso",
+      "label": "565-585 km, 97.7 deg"
+    },
+    {
+      "id": "3",
+      "alt_lo": 686.0,
+      "alt_hi": 718.0,
+      "inc_lo": 30.0,
+      "inc_hi": 30.0,
+      "alt": 702.0,
+      "inc": 30.0,
+      "N": 206411,
+      "kind": "30deg",
+      "label": "686-718 km, 30 deg"
+    },
+    {
+      "id": "4",
+      "alt_lo": 707.0,
+      "alt_hi": 744.0,
+      "inc_lo": 97.2,
+      "inc_hi": 97.2,
+      "alt": 725.5,
+      "inc": 97.2,
+      "N": 206411,
+      "kind": "sso",
+      "label": "707-744 km, 97.2 deg"
+    },
+    {
+      "id": "5",
+      "alt_lo": 946.0,
+      "alt_hi": 978.0,
+      "inc_lo": 30.0,
+      "inc_hi": 30.0,
+      "alt": 962.0,
+      "inc": 30.0,
+      "N": 210175,
+      "kind": "30deg",
+      "label": "946-978 km, 30 deg"
+    },
+    {
+      "id": "6",
+      "alt_lo": 967.0,
+      "alt_hi": 1002.0,
+      "inc_lo": 99.4,
+      "inc_hi": 99.4,
+      "alt": 984.5,
+      "inc": 99.4,
+      "N": 210175,
+      "kind": "sso",
+      "label": "967-1002 km, 99.4 deg"
+    }
+  ],
+  "solar_facts": {
+    "dec_min": -23.43708634718761,
+    "dec_min_time": "2027-12-22T02:40:00",
+    "dec_max": 23.437489240943755,
+    "dec_max_time": "2027-06-21T14:10:00",
+    "eot_min": -14.207736095255996,
+    "eot_max": 16.429559920650377,
+    "sun_ra_rate_deg_day": 0.985647360164271
+  },
+  "sunlit_counts": {
+    "fleet": {
+      "mean": 820240.1896401681,
+      "min": 797982.6202316266,
+      "max": 834076.8096606205
+    },
+    "per_shell": {
+      "1": {
+        "mean": 53886.04371913007,
+        "min": 53226.20840680506,
+        "max": 54611.211856055204
+      },
+      "2": {
+        "mean": 79181.37697071009,
+        "min": 73965.54740605458,
+        "max": 83414.0
+      },
+      "3": {
+        "mean": 137003.2537403898,
+        "min": 135077.60545879588,
+        "max": 139140.83571394256
+      },
+      "4": {
+        "mean": 198963.24665339335,
+        "min": 186728.8873467764,
+        "max": 206411.0
+      },
+      "5": {
+        "mean": 145017.33595664747,
+        "min": 142588.51872796926,
+        "max": 147761.14567038167
+      },
+      "6": {
+        "mean": 206188.9325998972,
+        "min": 195775.21090941853,
+        "max": 210175.0
+      }
+    },
+    "note": "N x ensemble sunlit fraction; 1-sigma binomial random-phase noise ~400 sats (0.04 pp) for N=1e6."
+  },
+  "baseline": {
+    "label": "SSO: 06:00/18:00 anchors, uniform +-10 deg LTAN spread; Shell 4 corrected SSO (98.263 deg)",
+    "per_shell": {
+      "1": {
+        "mean": 0.6460071896699604,
+        "inst_min": 0.6380968231568449,
+        "inst_max": 0.6547007919060973,
+        "worst_day_mean": 0.6380974093696995,
+        "worst_day": "2027-09-23",
+        "best_day_mean": 0.6547002808263849,
+        "best_day": "2027-06-21",
+        "worst_day_inst_min": 0.6380968231568449,
+        "daily_mean_min": 0.6380974093696995,
+        "daily_mean_max": 0.6547002808263849,
+        "max_intraday_range": 0.00029425301336150067,
+        "mean_intraday_range": 0.00018061286037440513
+      },
+      "2": {
+        "mean": 0.9492576422508222,
+        "inst_min": 0.886728215959606,
+        "inst_max": 1.0,
+        "worst_day_mean": 0.8867315476695935,
+        "worst_day": "2027-12-21",
+        "best_day_mean": 1.0,
+        "best_day": "2027-02-19",
+        "worst_day_inst_min": 0.886728215959606,
+        "daily_mean_min": 0.8867315476695935,
+        "daily_mean_max": 1.0,
+        "max_intraday_range": 0.010396714874356783,
+        "mean_intraday_range": 0.001230415519483534
+      },
+      "3": {
+        "mean": 0.663740080423959,
+        "inst_min": 0.6544108863325883,
+        "inst_max": 0.6740960303178734,
+        "worst_day_mean": 0.6544115691094433,
+        "worst_day": "2027-09-23",
+        "best_day_mean": 0.6740954104076401,
+        "best_day": "2027-06-21",
+        "worst_day_inst_min": 0.6544108863325883,
+        "daily_mean_min": 0.6544115691094433,
+        "daily_mean_max": 0.6740954104076401,
+        "max_intraday_range": 0.0003491173596082975,
+        "mean_intraday_range": 0.0002141268659184446
+      },
+      "4": {
+        "mean": 0.9639178466912779,
+        "inst_min": 0.904646008918015,
+        "inst_max": 1.0,
+        "worst_day_mean": 0.9046485415060312,
+        "worst_day": "2027-06-21",
+        "best_day_mean": 1.0,
+        "best_day": "2027-02-12",
+        "worst_day_inst_min": 0.904646008918015,
+        "daily_mean_min": 0.9046485415060312,
+        "daily_mean_max": 1.0,
+        "max_intraday_range": 0.009407097890807403,
+        "mean_intraday_range": 0.0010370881063550392
+      },
+      "5": {
+        "mean": 0.6899837561872129,
+        "inst_min": 0.6784275899986643,
+        "inst_max": 0.7030386376609096,
+        "worst_day_mean": 0.6784284187656151,
+        "worst_day": "2027-09-23",
+        "best_day_mean": 0.703037828842908,
+        "best_day": "2027-06-21",
+        "worst_day_inst_min": 0.6784275899986643,
+        "daily_mean_min": 0.6784284187656151,
+        "daily_mean_max": 0.703037828842908,
+        "max_intraday_range": 0.0004368959674275752,
+        "mean_intraday_range": 0.00026770389739480305
+      },
+      "6": {
+        "mean": 0.9810345312234909,
+        "inst_min": 0.9314866702006354,
+        "inst_max": 1.0,
+        "worst_day_mean": 0.9314900146284545,
+        "worst_day": "2027-12-21",
+        "best_day_mean": 1.0,
+        "best_day": "2027-01-31",
+        "worst_day_inst_min": 0.9314866702006354,
+        "daily_mean_min": 0.9314900146284545,
+        "daily_mean_max": 1.0,
+        "max_intraday_range": 0.007198207448434246,
+        "mean_intraday_range": 0.0007445576986207378
+      }
+    },
+    "fleet": {
+      "mean": 0.8202401896401681,
+      "inst_min": 0.7979826202316266,
+      "inst_max": 0.8340768096606205,
+      "worst_day_mean": 0.7979834052013766,
+      "worst_day": "2027-12-21",
+      "best_day_mean": 0.8340374245271585,
+      "best_day": "2027-08-16",
+      "worst_day_inst_min": 0.7979826202316266,
+      "daily_mean_min": 0.7979834052013766,
+      "daily_mean_max": 0.8340374245271585,
+      "max_intraday_range": 0.0021007252587933456,
+      "mean_intraday_range": 0.00041789450407278404
+    },
+    "fleet_30deg": {
+      "mean": 0.6718132668323349,
+      "inst_min": 0.6617846651871404,
+      "inst_max": 0.6830263864807589,
+      "worst_day_mean": 0.6617853932213532,
+      "worst_day": "2027-09-23",
+      "best_day_mean": 0.6830257053191233,
+      "best_day": "2027-06-21",
+      "worst_day_inst_min": 0.6617846651871404,
+      "daily_mean_min": 0.6617853932213532,
+      "daily_mean_max": 0.6830257053191233,
+      "max_intraday_range": 0.0003768007051255795,
+      "mean_intraday_range": 0.00023105689658263107
+    },
+    "fleet_sso": {
+      "mean": 0.9686671124480012,
+      "inst_min": 0.9129420024633164,
+      "inst_max": 1.0,
+      "worst_day_mean": 0.9129451718358751,
+      "worst_day": "2027-12-21",
+      "best_day_mean": 1.0,
+      "best_day": "2027-02-19",
+      "worst_day_inst_min": 0.9129420024633164,
+      "daily_mean_min": 0.9129451718358751,
+      "daily_mean_max": 1.0,
+      "max_intraday_range": 0.004574530334520488,
+      "mean_intraday_range": 0.0009463661574053116
+    },
+    "day_checks": {
+      "2027-03-20": {
+        "fleet_min": 0.8308923326066914,
+        "fleet_max": 0.8308942019875766,
+        "fleet_mean": 0.8308928717118361,
+        "fleet30_min": 0.661784665213383,
+        "fleet30_max": 0.6617884039751531,
+        "sso_min": 1.0,
+        "sso_max": 1.0,
+        "within_day_range": 1.869380885199945e-06
+      },
+      "2027-06-21": {
+        "fleet_min": 0.7980475497970149,
+        "fleet_max": 0.7980510030844272,
+        "fleet_mean": 0.7980484305084489,
+        "fleet30_min": 0.6830238193037786,
+        "fleet30_max": 0.6830263864807589,
+        "sso_min": 0.9130687215822022,
+        "sso_max": 0.9130781868650758,
+        "within_day_range": 3.4532874123582857e-06
+      },
+      "2027-09-23": {
+        "fleet_min": 0.8308923325935702,
+        "fleet_max": 0.8308937249555177,
+        "fleet_mean": 0.8308926966106766,
+        "fleet30_min": 0.6617846651871404,
+        "fleet30_max": 0.6617874499110353,
+        "sso_min": 1.0,
+        "sso_max": 1.0,
+        "within_day_range": 1.3923619475164628e-06
+      },
+      "2027-12-21": {
+        "fleet_min": 0.7979826202316266,
+        "fleet_max": 0.7979850562215407,
+        "fleet_mean": 0.7979834052013766,
+        "fleet30_min": 0.6830151122691994,
+        "fleet30_max": 0.6830254036077613,
+        "sso_min": 0.9129420024633164,
+        "sso_max": 0.9129545351202341,
+        "within_day_range": 2.4359899141179753e-06
+      }
+    },
+    "monthly": [
+      {
+        "month": "2027-01",
+        "mean": 0.8096321660580851,
+        "daily_mean_min": 0.7992206536974842,
+        "daily_mean_max": 0.8267057739921633,
+        "inst_min": 0.799109140964315,
+        "inst_max": 0.8272314117074573
+      },
+      {
+        "month": "2027-02",
+        "mean": 0.832165805856931,
+        "daily_mean_min": 0.8276862893732835,
+        "daily_mean_max": 0.8334896813914712,
+        "inst_min": 0.8272366437650197,
+        "inst_max": 0.8335167698281687
+      },
+      {
+        "month": "2027-03",
+        "mean": 0.8311471304372952,
+        "daily_mean_min": 0.8308928717118361,
+        "daily_mean_max": 0.8318525997188165,
+        "inst_min": 0.8308923326066914,
+        "inst_max": 0.8319015601794708
+      },
+      {
+        "month": "2027-04",
+        "mean": 0.8326328591398486,
+        "daily_mean_min": 0.8312383498474853,
+        "daily_mean_max": 0.8339673791872151,
+        "inst_min": 0.831209547381379,
+        "inst_max": 0.8339976148372256
+      },
+      {
+        "month": "2027-05",
+        "mean": 0.8184676343242289,
+        "daily_mean_min": 0.8028241645245636,
+        "daily_mean_max": 0.8334895579375146,
+        "inst_min": 0.8025535147526092,
+        "inst_max": 0.8336108792662141
+      },
+      {
+        "month": "2027-06",
+        "mean": 0.7990846469869942,
+        "daily_mean_min": 0.7980484305084489,
+        "daily_mean_max": 0.8022952118167274,
+        "inst_min": 0.7980475497970149,
+        "inst_max": 0.8025498444915872
+      },
+      {
+        "month": "2027-07",
+        "mean": 0.8077759805851175,
+        "daily_mean_min": 0.7989352845904774,
+        "daily_mean_max": 0.8221292802853937,
+        "inst_min": 0.7988441682372552,
+        "inst_max": 0.8227354810783786
+      },
+      {
+        "month": "2027-08",
+        "mean": 0.8318470419980334,
+        "daily_mean_min": 0.82350692043079,
+        "daily_mean_max": 0.8340374245271585,
+        "inst_min": 0.8227447314817936,
+        "inst_max": 0.8340768096606205
+      },
+      {
+        "month": "2027-09",
+        "mean": 0.8312049638272535,
+        "daily_mean_min": 0.8308926966106766,
+        "daily_mean_max": 0.8320381132224993,
+        "inst_min": 0.8308923325935702,
+        "inst_max": 0.8320892819004734
+      },
+      {
+        "month": "2027-10",
+        "mean": 0.8321401341253398,
+        "daily_mean_min": 0.8310631974998516,
+        "daily_mean_max": 0.8329272622213204,
+        "inst_min": 0.8310430762080282,
+        "inst_max": 0.8329488232991951
+      },
+      {
+        "month": "2027-11",
+        "mean": 0.8188643486878755,
+        "daily_mean_min": 0.8032603981613666,
+        "daily_mean_max": 0.8324238368805132,
+        "inst_min": 0.8029476987435293,
+        "inst_max": 0.8325506632119981
+      },
+      {
+        "month": "2027-12",
+        "mean": 0.7991003026463551,
+        "daily_mean_min": 0.7979834052013766,
+        "daily_mean_max": 0.8026515198942068,
+        "inst_min": 0.7979826202316266,
+        "inst_max": 0.80294347554294
+      }
+    ]
+  },
+  "scenarios": {
+    "baseline": {
+      "label": "SSO: 06:00/18:00 anchors, uniform +-10 deg LTAN spread; Shell 4 corrected SSO (98.263 deg)",
+      "fleet": {
+        "mean": 0.8202401896401681,
+        "inst_min": 0.7979826202316266,
+        "inst_max": 0.8340768096606205,
+        "worst_day_mean": 0.7979834052013766,
+        "worst_day": "2027-12-21",
+        "best_day_mean": 0.8340374245271585,
+        "best_day": "2027-08-16",
+        "worst_day_inst_min": 0.7979826202316266,
+        "daily_mean_min": 0.7979834052013766,
+        "daily_mean_max": 0.8340374245271585,
+        "max_intraday_range": 0.0021007252587933456,
+        "mean_intraday_range": 0.00041789450407278404
+      },
+      "per_shell": {
+        "1": {
+          "mean": 0.6460071896699604,
+          "inst_min": 0.6380968231568449,
+          "inst_max": 0.6547007919060973,
+          "worst_day_mean": 0.6380974093696995,
+          "worst_day": "2027-09-23",
+          "best_day_mean": 0.6547002808263849,
+          "best_day": "2027-06-21",
+          "worst_day_inst_min": 0.6380968231568449,
+          "daily_mean_min": 0.6380974093696995,
+          "daily_mean_max": 0.6547002808263849,
+          "max_intraday_range": 0.00029425301336150067,
+          "mean_intraday_range": 0.00018061286037440513
+        },
+        "2": {
+          "mean": 0.9492576422508222,
+          "inst_min": 0.886728215959606,
+          "inst_max": 1.0,
+          "worst_day_mean": 0.8867315476695935,
+          "worst_day": "2027-12-21",
+          "best_day_mean": 1.0,
+          "best_day": "2027-02-19",
+          "worst_day_inst_min": 0.886728215959606,
+          "daily_mean_min": 0.8867315476695935,
+          "daily_mean_max": 1.0,
+          "max_intraday_range": 0.010396714874356783,
+          "mean_intraday_range": 0.001230415519483534
+        },
+        "3": {
+          "mean": 0.663740080423959,
+          "inst_min": 0.6544108863325883,
+          "inst_max": 0.6740960303178734,
+          "worst_day_mean": 0.6544115691094433,
+          "worst_day": "2027-09-23",
+          "best_day_mean": 0.6740954104076401,
+          "best_day": "2027-06-21",
+          "worst_day_inst_min": 0.6544108863325883,
+          "daily_mean_min": 0.6544115691094433,
+          "daily_mean_max": 0.6740954104076401,
+          "max_intraday_range": 0.0003491173596082975,
+          "mean_intraday_range": 0.0002141268659184446
+        },
+        "4": {
+          "mean": 0.9639178466912779,
+          "inst_min": 0.904646008918015,
+          "inst_max": 1.0,
+          "worst_day_mean": 0.9046485415060312,
+          "worst_day": "2027-06-21",
+          "best_day_mean": 1.0,
+          "best_day": "2027-02-12",
+          "worst_day_inst_min": 0.904646008918015,
+          "daily_mean_min": 0.9046485415060312,
+          "daily_mean_max": 1.0,
+          "max_intraday_range": 0.009407097890807403,
+          "mean_intraday_range": 0.0010370881063550392
+        },
+        "5": {
+          "mean": 0.6899837561872129,
+          "inst_min": 0.6784275899986643,
+          "inst_max": 0.7030386376609096,
+          "worst_day_mean": 0.6784284187656151,
+          "worst_day": "2027-09-23",
+          "best_day_mean": 0.703037828842908,
+          "best_day": "2027-06-21",
+          "worst_day_inst_min": 0.6784275899986643,
+          "daily_mean_min": 0.6784284187656151,
+          "daily_mean_max": 0.703037828842908,
+          "max_intraday_range": 0.0004368959674275752,
+          "mean_intraday_range": 0.00026770389739480305
+        },
+        "6": {
+          "mean": 0.9810345312234909,
+          "inst_min": 0.9314866702006354,
+          "inst_max": 1.0,
+          "worst_day_mean": 0.9314900146284545,
+          "worst_day": "2027-12-21",
+          "best_day_mean": 1.0,
+          "best_day": "2027-01-31",
+          "worst_day_inst_min": 0.9314866702006354,
+          "daily_mean_min": 0.9314900146284545,
+          "daily_mean_max": 1.0,
+          "max_intraday_range": 0.007198207448434246,
+          "mean_intraday_range": 0.0007445576986207378
+        }
+      }
+    },
+    "exact": {
+      "label": "SSO: exact 06:00/18:00 (no spread); Shell 4 corrected SSO",
+      "fleet": {
+        "mean": 0.8219513580843834,
+        "inst_min": 0.7999662808765079,
+        "inst_max": 0.83527881117088,
+        "worst_day_mean": 0.7999673326393637,
+        "worst_day": "2027-12-21",
+        "best_day_mean": 0.8351414833521122,
+        "best_day": "2027-08-10",
+        "worst_day_inst_min": 0.7999662808765079,
+        "daily_mean_min": 0.7999673326393637,
+        "daily_mean_max": 0.8351414833521122,
+        "max_intraday_range": 0.004504557311077906,
+        "mean_intraday_range": 0.0004278944609187519
+      },
+      "per_shell": {
+        "1": {
+          "mean": 0.6460071896699604,
+          "inst_min": 0.6380968231568449,
+          "inst_max": 0.6547007919060973,
+          "worst_day_mean": 0.6380974093696995,
+          "worst_day": "2027-09-23",
+          "best_day_mean": 0.6547002808263849,
+          "best_day": "2027-06-21",
+          "worst_day_inst_min": 0.6380968231568449,
+          "daily_mean_min": 0.6380974093696995,
+          "daily_mean_max": 0.6547002808263849,
+          "max_intraday_range": 0.00029425301336150067,
+          "mean_intraday_range": 0.00018061286037440513
+        },
+        "2": {
+          "mean": 0.953151786469743,
+          "inst_min": 0.8895643106300358,
+          "inst_max": 1.0,
+          "worst_day_mean": 0.8895701860977054,
+          "worst_day": "2027-12-21",
+          "best_day_mean": 1.0,
+          "best_day": "2027-02-07",
+          "worst_day_inst_min": 0.8895643106300358,
+          "daily_mean_min": 0.8895701860977054,
+          "daily_mean_max": 1.0,
+          "max_intraday_range": 0.020410186590205326,
+          "mean_intraday_range": 0.0011998407516368758
+        },
+        "3": {
+          "mean": 0.663740080423959,
+          "inst_min": 0.6544108863325883,
+          "inst_max": 0.6740960303178734,
+          "worst_day_mean": 0.6544115691094433,
+          "worst_day": "2027-09-23",
+          "best_day_mean": 0.6740954104076401,
+          "best_day": "2027-06-21",
+          "worst_day_inst_min": 0.6544108863325883,
+          "daily_mean_min": 0.6544115691094433,
+          "daily_mean_max": 0.6740954104076401,
+          "max_intraday_range": 0.0003491173596082975,
+          "mean_intraday_range": 0.0002141268659184446
+        },
+        "4": {
+          "mean": 0.9674567923879468,
+          "inst_min": 0.9081821348334703,
+          "inst_max": 1.0,
+          "worst_day_mean": 0.908185036890407,
+          "worst_day": "2027-06-21",
+          "best_day_mean": 1.0,
+          "best_day": "2027-01-31",
+          "worst_day_inst_min": 0.9081821348334703,
+          "daily_mean_min": 0.908185036890407,
+          "daily_mean_max": 1.0,
+          "max_intraday_range": 0.02142937446512827,
+          "mean_intraday_range": 0.0009992977686711557
+        },
+        "5": {
+          "mean": 0.6899837561872129,
+          "inst_min": 0.6784275899986643,
+          "inst_max": 0.7030386376609096,
+          "worst_day_mean": 0.6784284187656151,
+          "worst_day": "2027-09-23",
+          "best_day_mean": 0.703037828842908,
+          "best_day": "2027-06-21",
+          "worst_day_inst_min": 0.6784275899986643,
+          "daily_mean_min": 0.6784284187656151,
+          "daily_mean_max": 0.703037828842908,
+          "max_intraday_range": 0.0004368959674275752,
+          "mean_intraday_range": 0.00026770389739480305
+        },
+        "6": {
+          "mean": 0.9841550973143347,
+          "inst_min": 0.9363268605811241,
+          "inst_max": 1.0,
+          "worst_day_mean": 0.9363300017135087,
+          "worst_day": "2027-12-21",
+          "best_day_mean": 1.0,
+          "best_day": "2027-01-19",
+          "worst_day_inst_min": 0.9363268605811241,
+          "daily_mean_min": 0.9363300017135087,
+          "daily_mean_max": 1.0,
+          "max_intraday_range": 0.016213423575161867,
+          "mean_intraday_range": 0.0006919785736069394
+        }
+      }
+    },
+    "spread20": {
+      "label": "SSO: 06:00/18:00 anchors, uniform +-20 deg LTAN spread; Shell 4 corrected SSO",
+      "fleet": {
+        "mean": 0.8148370848161024,
+        "inst_min": 0.7928883462870303,
+        "inst_max": 0.831379463722597,
+        "worst_day_mean": 0.7928907285968229,
+        "worst_day": "2027-12-19",
+        "best_day_mean": 0.8313489162603541,
+        "best_day": "2027-09-01",
+        "worst_day_inst_min": 0.7928883462870303,
+        "daily_mean_min": 0.7928907285968229,
+        "daily_mean_max": 0.8313489162603541,
+        "max_intraday_range": 0.001637615511041579,
+        "mean_intraday_range": 0.00041937009766373145
+      },
+      "per_shell": {
+        "1": {
+          "mean": 0.6460071896699604,
+          "inst_min": 0.6380968231568449,
+          "inst_max": 0.6547007919060973,
+          "worst_day_mean": 0.6380974093696995,
+          "worst_day": "2027-09-23",
+          "best_day_mean": 0.6547002808263849,
+          "best_day": "2027-06-21",
+          "worst_day_inst_min": 0.6380968231568449,
+          "daily_mean_min": 0.6380974093696995,
+          "daily_mean_max": 0.6547002808263849,
+          "max_intraday_range": 0.00029425301336150067,
+          "mean_intraday_range": 0.00018061286037440513
+        },
+        "2": {
+          "mean": 0.9344897176661286,
+          "inst_min": 0.8723814040666588,
+          "inst_max": 1.0,
+          "worst_day_mean": 0.872384729129412,
+          "worst_day": "2027-12-16",
+          "best_day_mean": 1.0,
+          "best_day": "2027-03-18",
+          "worst_day_inst_min": 0.8723814040666588,
+          "daily_mean_min": 0.872384729129412,
+          "daily_mean_max": 1.0,
+          "max_intraday_range": 0.006345190662861544,
+          "mean_intraday_range": 0.0013666635393985288
+        },
+        "3": {
+          "mean": 0.663740080423959,
+          "inst_min": 0.6544108863325883,
+          "inst_max": 0.6740960303178734,
+          "worst_day_mean": 0.6544115691094433,
+          "worst_day": "2027-09-23",
+          "best_day_mean": 0.6740954104076401,
+          "best_day": "2027-06-21",
+          "worst_day_inst_min": 0.6544108863325883,
+          "daily_mean_min": 0.6544115691094433,
+          "daily_mean_max": 0.6740954104076401,
+          "max_intraday_range": 0.0003491173596082975,
+          "mean_intraday_range": 0.0002141268659184446
+        },
+        "4": {
+          "mean": 0.9531543781312491,
+          "inst_min": 0.8963932445634561,
+          "inst_max": 1.0,
+          "worst_day_mean": 0.8963951729847461,
+          "worst_day": "2027-06-21",
+          "best_day_mean": 1.0,
+          "best_day": "2027-03-09",
+          "worst_day_inst_min": 0.8963932445634561,
+          "daily_mean_min": 0.8963951729847461,
+          "daily_mean_max": 1.0,
+          "max_intraday_range": 0.005698969819172617,
+          "mean_intraday_range": 0.0011267381569094413
+        },
+        "5": {
+          "mean": 0.6899837561872129,
+          "inst_min": 0.6784275899986643,
+          "inst_max": 0.7030386376609096,
+          "worst_day_mean": 0.6784284187656151,
+          "worst_day": "2027-09-23",
+          "best_day_mean": 0.703037828842908,
+          "best_day": "2027-06-21",
+          "worst_day_inst_min": 0.6784275899986643,
+          "daily_mean_min": 0.6784284187656151,
+          "daily_mean_max": 0.703037828842908,
+          "max_intraday_range": 0.0004368959674275752,
+          "mean_intraday_range": 0.00026770389739480305
+        },
+        "6": {
+          "mean": 0.9717586665687324,
+          "inst_min": 0.920803184175136,
+          "inst_max": 1.0,
+          "worst_day_mean": 0.9208078111758162,
+          "worst_day": "2027-12-21",
+          "best_day_mean": 1.0,
+          "best_day": "2027-02-24",
+          "worst_day_inst_min": 0.920803184175136,
+          "daily_mean_min": 0.9208078111758162,
+          "daily_mean_max": 1.0,
+          "max_intraday_range": 0.00443042251690251,
+          "mean_intraday_range": 0.0008613412373339813
+        }
+      }
+    },
+    "literal_drift": {
+      "label": "Shell 4 literal 97.2 deg, starts at 06:00/18:00 (+-10 deg) on 2027-01-01 and drifts; Shells 2/6 +-10 deg",
+      "fleet": {
+        "mean": 0.8005031883049856,
+        "inst_min": 0.7552086761388425,
+        "inst_max": 0.8326460255144927,
+        "worst_day_mean": 0.7552172590297606,
+        "worst_day": "2027-12-31",
+        "best_day_mean": 0.8325904784680852,
+        "best_day": "2027-02-20",
+        "worst_day_inst_min": 0.7552086761388425,
+        "daily_mean_min": 0.7552172590297606,
+        "daily_mean_max": 0.8325904784680852,
+        "max_intraday_range": 0.0020160791096627273,
+        "mean_intraday_range": 0.0003916501650213509
+      },
+      "per_shell": {
+        "1": {
+          "mean": 0.6460071896699604,
+          "inst_min": 0.6380968231568449,
+          "inst_max": 0.6547007919060973,
+          "worst_day_mean": 0.6380974093696995,
+          "worst_day": "2027-09-23",
+          "best_day_mean": 0.6547002808263849,
+          "best_day": "2027-06-21",
+          "worst_day_inst_min": 0.6380968231568449,
+          "daily_mean_min": 0.6380974093696995,
+          "daily_mean_max": 0.6547002808263849,
+          "max_intraday_range": 0.00029425301336150067,
+          "mean_intraday_range": 0.00018061286037440513
+        },
+        "2": {
+          "mean": 0.9492576422508222,
+          "inst_min": 0.886728215959606,
+          "inst_max": 1.0,
+          "worst_day_mean": 0.8867315476695935,
+          "worst_day": "2027-12-21",
+          "best_day_mean": 1.0,
+          "best_day": "2027-02-19",
+          "worst_day_inst_min": 0.886728215959606,
+          "daily_mean_min": 0.8867315476695935,
+          "daily_mean_max": 1.0,
+          "max_intraday_range": 0.010396714874356783,
+          "mean_intraday_range": 0.001230415519483534
+        },
+        "3": {
+          "mean": 0.663740080423959,
+          "inst_min": 0.6544108863325883,
+          "inst_max": 0.6740960303178734,
+          "worst_day_mean": 0.6544115691094433,
+          "worst_day": "2027-09-23",
+          "best_day_mean": 0.6740954104076401,
+          "best_day": "2027-06-21",
+          "worst_day_inst_min": 0.6544108863325883,
+          "daily_mean_min": 0.6544115691094433,
+          "daily_mean_max": 0.6740954104076401,
+          "max_intraday_range": 0.0003491173596082975,
+          "mean_intraday_range": 0.0002141268659184446
+        },
+        "4": {
+          "mean": 0.8682979362447298,
+          "inst_min": 0.6946010465423065,
+          "inst_max": 1.0,
+          "worst_day_mean": 0.6949082435633169,
+          "worst_day": "2027-12-31",
+          "best_day_mean": 1.0,
+          "best_day": "2027-02-25",
+          "worst_day_inst_min": 0.6946010465423065,
+          "daily_mean_min": 0.6949082435633169,
+          "daily_mean_max": 1.0,
+          "max_intraday_range": 0.007817747632462901,
+          "mean_intraday_range": 0.001201560708704074
+        },
+        "5": {
+          "mean": 0.6899837561872129,
+          "inst_min": 0.6784275899986643,
+          "inst_max": 0.7030386376609096,
+          "worst_day_mean": 0.6784284187656151,
+          "worst_day": "2027-09-23",
+          "best_day_mean": 0.703037828842908,
+          "best_day": "2027-06-21",
+          "worst_day_inst_min": 0.6784275899986643,
+          "daily_mean_min": 0.6784284187656151,
+          "daily_mean_max": 0.703037828842908,
+          "max_intraday_range": 0.0004368959674275752,
+          "mean_intraday_range": 0.00026770389739480305
+        },
+        "6": {
+          "mean": 0.9810345312234909,
+          "inst_min": 0.9314866702006354,
+          "inst_max": 1.0,
+          "worst_day_mean": 0.9314900146284545,
+          "worst_day": "2027-12-21",
+          "best_day_mean": 1.0,
+          "best_day": "2027-01-31",
+          "worst_day_inst_min": 0.9314866702006354,
+          "daily_mean_min": 0.9314900146284545,
+          "daily_mean_max": 1.0,
+          "max_intraday_range": 0.007198207448434246,
+          "mean_intraday_range": 0.0007445576986207378
+        }
+      }
+    },
+    "literal_uniform": {
+      "label": "Shell 4 literal 97.2 deg with nodes uniform over all longitudes (mature/spread deployment); Shells 2/6 +-10 deg",
+      "fleet": {
+        "mean": 0.7792443925677683,
+        "inst_min": 0.7645014298248693,
+        "inst_max": 0.7874827273195094,
+        "worst_day_mean": 0.7645021891897841,
+        "worst_day": "2027-12-21",
+        "best_day_mean": 0.787465378849817,
+        "best_day": "2027-08-17",
+        "worst_day_inst_min": 0.7645014298248693,
+        "daily_mean_min": 0.7645021891897841,
+        "daily_mean_max": 0.787465378849817,
+        "max_intraday_range": 0.001600688853972576,
+        "mean_intraday_range": 0.0002555412730593337
+      },
+      "per_shell": {
+        "1": {
+          "mean": 0.6460071896699604,
+          "inst_min": 0.6380968231568449,
+          "inst_max": 0.6547007919060973,
+          "worst_day_mean": 0.6380974093696995,
+          "worst_day": "2027-09-23",
+          "best_day_mean": 0.6547002808263849,
+          "best_day": "2027-06-21",
+          "worst_day_inst_min": 0.6380968231568449,
+          "daily_mean_min": 0.6380974093696995,
+          "daily_mean_max": 0.6547002808263849,
+          "max_intraday_range": 0.00029425301336150067,
+          "mean_intraday_range": 0.00018061286037440513
+        },
+        "2": {
+          "mean": 0.9492576422508222,
+          "inst_min": 0.886728215959606,
+          "inst_max": 1.0,
+          "worst_day_mean": 0.8867315476695935,
+          "worst_day": "2027-12-21",
+          "best_day_mean": 1.0,
+          "best_day": "2027-02-19",
+          "worst_day_inst_min": 0.886728215959606,
+          "daily_mean_min": 0.8867315476695935,
+          "daily_mean_max": 1.0,
+          "max_intraday_range": 0.010396714874356783,
+          "mean_intraday_range": 0.001230415519483534
+        },
+        "3": {
+          "mean": 0.663740080423959,
+          "inst_min": 0.6544108863325883,
+          "inst_max": 0.6740960303178734,
+          "worst_day_mean": 0.6544115691094433,
+          "worst_day": "2027-09-23",
+          "best_day_mean": 0.6740954104076401,
+          "best_day": "2027-06-21",
+          "worst_day_inst_min": 0.6544108863325883,
+          "daily_mean_min": 0.6544115691094433,
+          "daily_mean_max": 0.6740954104076401,
+          "max_intraday_range": 0.0003491173596082975,
+          "mean_intraday_range": 0.0002141268659184446
+        },
+        "4": {
+          "mean": 0.7653053838264128,
+          "inst_min": 0.7424429002102885,
+          "inst_max": 0.7858267738431648,
+          "worst_day_mean": 0.7424443820181045,
+          "worst_day": "2027-06-21",
+          "best_day_mean": 0.7858188394437957,
+          "best_day": "2027-09-23",
+          "worst_day_inst_min": 0.7424429002102885,
+          "daily_mean_min": 0.7424443820181045,
+          "daily_mean_max": 0.7858188394437957,
+          "max_intraday_range": 0.0015739870165567549,
+          "mean_intraday_range": 0.00047206603927303116
+        },
+        "5": {
+          "mean": 0.6899837561872129,
+          "inst_min": 0.6784275899986643,
+          "inst_max": 0.7030386376609096,
+          "worst_day_mean": 0.6784284187656151,
+          "worst_day": "2027-09-23",
+          "best_day_mean": 0.703037828842908,
+          "best_day": "2027-06-21",
+          "worst_day_inst_min": 0.6784275899986643,
+          "daily_mean_min": 0.6784284187656151,
+          "daily_mean_max": 0.703037828842908,
+          "max_intraday_range": 0.0004368959674275752,
+          "mean_intraday_range": 0.00026770389739480305
+        },
+        "6": {
+          "mean": 0.9810345312234909,
+          "inst_min": 0.9314866702006354,
+          "inst_max": 1.0,
+          "worst_day_mean": 0.9314900146284545,
+          "worst_day": "2027-12-21",
+          "best_day_mean": 1.0,
+          "best_day": "2027-01-31",
+          "worst_day_inst_min": 0.9314866702006354,
+          "daily_mean_min": 0.9314900146284545,
+          "daily_mean_max": 1.0,
+          "max_intraday_range": 0.007198207448434246,
+          "mean_intraday_range": 0.0007445576986207378
+        }
+      }
+    },
+    "all0600_exact": {
+      "label": "All SSO shells at exactly 06:00 (single anchor, no spread); Shell 4 corrected SSO",
+      "fleet": {
+        "mean": 0.82220426543157,
+        "inst_min": 0.758421717001728,
+        "inst_max": 0.8415131932403794,
+        "worst_day_mean": 0.7584238459952883,
+        "worst_day": "2027-12-21",
+        "best_day_mean": 0.8415128526595617,
+        "best_day": "2027-06-21",
+        "worst_day_inst_min": 0.758421717001728,
+        "daily_mean_min": 0.7584238459952883,
+        "daily_mean_max": 0.8415128526595617,
+        "max_intraday_range": 0.009195354272574896,
+        "mean_intraday_range": 0.0004966756525059862
+      },
+      "per_shell": {
+        "1": {
+          "mean": 0.6460071896699604,
+          "inst_min": 0.6380968231568449,
+          "inst_max": 0.6547007919060973,
+          "worst_day_mean": 0.6380974093696995,
+          "worst_day": "2027-09-23",
+          "best_day_mean": 0.6547002808263849,
+          "best_day": "2027-06-21",
+          "worst_day_inst_min": 0.6380968231568449,
+          "daily_mean_min": 0.6380974093696995,
+          "daily_mean_max": 0.6547002808263849,
+          "max_intraday_range": 0.00029425301336150067,
+          "mean_intraday_range": 0.00018061286037440513
+        },
+        "2": {
+          "mean": 0.9537893306374574,
+          "inst_min": 0.7791286212600717,
+          "inst_max": 1.0,
+          "worst_day_mean": 0.7791403721954109,
+          "worst_day": "2027-12-21",
+          "best_day_mean": 1.0,
+          "best_day": "2027-02-07",
+          "worst_day_inst_min": 0.7791286212600717,
+          "daily_mean_min": 0.7791403721954109,
+          "daily_mean_max": 1.0,
+          "max_intraday_range": 0.04082037318041054,
+          "mean_intraday_range": 0.0012017087553403344
+        },
+        "3": {
+          "mean": 0.663740080423959,
+          "inst_min": 0.6544108863325883,
+          "inst_max": 0.6740960303178734,
+          "worst_day_mean": 0.6544115691094433,
+          "worst_day": "2027-09-23",
+          "best_day_mean": 0.6740954104076401,
+          "best_day": "2027-06-21",
+          "worst_day_inst_min": 0.6544108863325883,
+          "daily_mean_min": 0.6544115691094433,
+          "daily_mean_max": 0.6740954104076401,
+          "max_intraday_range": 0.0003491173596082975,
+          "mean_intraday_range": 0.0002141268659184446
+        },
+        "4": {
+          "mean": 0.9681625405457877,
+          "inst_min": 0.8163712330897368,
+          "inst_max": 1.0,
+          "worst_day_mean": 0.816383310411111,
+          "worst_day": "2027-12-21",
+          "best_day_mean": 1.0,
+          "best_day": "2027-01-31",
+          "worst_day_inst_min": 0.8163712330897368,
+          "daily_mean_min": 0.816383310411111,
+          "daily_mean_max": 1.0,
+          "max_intraday_range": 0.04285874893025654,
+          "mean_intraday_range": 0.0009992670627672578
+        },
+        "5": {
+          "mean": 0.6899837561872129,
+          "inst_min": 0.6784275899986643,
+          "inst_max": 0.7030386376609096,
+          "worst_day_mean": 0.6784284187656151,
+          "worst_day": "2027-09-23",
+          "best_day_mean": 0.703037828842908,
+          "best_day": "2027-06-21",
+          "worst_day_inst_min": 0.6784275899986643,
+          "daily_mean_min": 0.6784284187656151,
+          "daily_mean_max": 0.703037828842908,
+          "max_intraday_range": 0.0004368959674275752,
+          "mean_intraday_range": 0.00026770389739480305
+        },
+        "6": {
+          "mean": 0.9844122784965541,
+          "inst_min": 0.8726537211622483,
+          "inst_max": 1.0,
+          "worst_day_mean": 0.8726600034270177,
+          "worst_day": "2027-12-21",
+          "best_day_mean": 1.0,
+          "best_day": "2027-01-19",
+          "worst_day_inst_min": 0.8726537211622483,
+          "daily_mean_min": 0.8726600034270177,
+          "daily_mean_max": 1.0,
+          "max_intraday_range": 0.02986531900131728,
+          "mean_intraday_range": 0.0006930895671324885
+        }
+      }
+    },
+    "s4_corrected_98p2": {
+      "label": "Shell 4 corrected to rounded 98.2 deg (not exact SSO at 725.5 km), actual drift; others baseline",
+      "fleet": {
+        "mean": 0.8203193283696277,
+        "inst_min": 0.7979895471792705,
+        "inst_max": 0.8340768096606205,
+        "worst_day_mean": 0.7979917753951007,
+        "worst_day": "2027-12-22",
+        "best_day_mean": 0.8340374245271585,
+        "best_day": "2027-08-16",
+        "worst_day_inst_min": 0.7979895471792705,
+        "daily_mean_min": 0.7979917753951007,
+        "daily_mean_max": 0.8340374245271585,
+        "max_intraday_range": 0.0022480609065698154,
+        "mean_intraday_range": 0.00041719367522487634
+      },
+      "per_shell": {
+        "1": {
+          "mean": 0.6460071896699604,
+          "inst_min": 0.6380968231568449,
+          "inst_max": 0.6547007919060973,
+          "worst_day_mean": 0.6380974093696995,
+          "worst_day": "2027-09-23",
+          "best_day_mean": 0.6547002808263849,
+          "best_day": "2027-06-21",
+          "worst_day_inst_min": 0.6380968231568449,
+          "daily_mean_min": 0.6380974093696995,
+          "daily_mean_max": 0.6547002808263849,
+          "max_intraday_range": 0.00029425301336150067,
+          "mean_intraday_range": 0.00018061286037440513
+        },
+        "2": {
+          "mean": 0.9492576422508222,
+          "inst_min": 0.886728215959606,
+          "inst_max": 1.0,
+          "worst_day_mean": 0.8867315476695935,
+          "worst_day": "2027-12-21",
+          "best_day_mean": 1.0,
+          "best_day": "2027-02-19",
+          "worst_day_inst_min": 0.886728215959606,
+          "daily_mean_min": 0.8867315476695935,
+          "daily_mean_max": 1.0,
+          "max_intraday_range": 0.010396714874356783,
+          "mean_intraday_range": 0.001230415519483534
+        },
+        "3": {
+          "mean": 0.663740080423959,
+          "inst_min": 0.6544108863325883,
+          "inst_max": 0.6740960303178734,
+          "worst_day_mean": 0.6544115691094433,
+          "worst_day": "2027-09-23",
+          "best_day_mean": 0.6740954104076401,
+          "best_day": "2027-06-21",
+          "worst_day_inst_min": 0.6544108863325883,
+          "daily_mean_min": 0.6544115691094433,
+          "daily_mean_max": 0.6740954104076401,
+          "max_intraday_range": 0.0003491173596082975,
+          "mean_intraday_range": 0.0002141268659184446
+        },
+        "4": {
+          "mean": 0.9643012503347836,
+          "inst_min": 0.9046416372092136,
+          "inst_max": 1.0,
+          "worst_day_mean": 0.9046468352569875,
+          "worst_day": "2027-12-23",
+          "best_day_mean": 1.0,
+          "best_day": "2027-02-12",
+          "worst_day_inst_min": 0.9046416372092136,
+          "daily_mean_min": 0.9046468352569875,
+          "daily_mean_max": 1.0,
+          "max_intraday_range": 0.009475949123318173,
+          "mean_intraday_range": 0.0010338740228024537
+        },
+        "5": {
+          "mean": 0.6899837561872129,
+          "inst_min": 0.6784275899986643,
+          "inst_max": 0.7030386376609096,
+          "worst_day_mean": 0.6784284187656151,
+          "worst_day": "2027-09-23",
+          "best_day_mean": 0.703037828842908,
+          "best_day": "2027-06-21",
+          "worst_day_inst_min": 0.6784275899986643,
+          "daily_mean_min": 0.6784284187656151,
+          "daily_mean_max": 0.703037828842908,
+          "max_intraday_range": 0.0004368959674275752,
+          "mean_intraday_range": 0.00026770389739480305
+        },
+        "6": {
+          "mean": 0.9810345312234909,
+          "inst_min": 0.9314866702006354,
+          "inst_max": 1.0,
+          "worst_day_mean": 0.9314900146284545,
+          "worst_day": "2027-12-21",
+          "best_day_mean": 1.0,
+          "best_day": "2027-01-31",
+          "worst_day_inst_min": 0.9314866702006354,
+          "daily_mean_min": 0.9314900146284545,
+          "daily_mean_max": 1.0,
+          "max_intraday_range": 0.007198207448434246,
+          "mean_intraday_range": 0.0007445576986207378
+        }
+      }
+    }
+  },
+  "power": {
+    "eta": 0.8333333333333334,
+    "eta_definition": "175 kW / 210 kW = 83.33% assumed array-to-compute conversion",
+    "fmean": 0.8202401896401681,
+    "fmin": 0.7979826202316266,
+    "array_threshold_kw": 263.1636262191328,
+    "compute_peak_needed_kw": 219.30302184927734,
+    "required_eta": {
+      "210.0": 1.044300104044178,
+      "300.0": 0.7310100728309246,
+      "400.0": 0.5482575546231934
+    },
+    "rows": [
+      {
+        "array_kw": 210.0,
+        "eta": 0.8333333333333334,
+        "compute_kw_per_sunlit_sat": 175.0,
+        "avg_solar_gw": 172.2504398244353,
+        "avg_compute_gw": 143.5420331870294,
+        "firm_compute_gw": 139.64695854053465,
+        "max_constant_load_no_battery_gw": 139.64695854053465,
+        "min_headroom_vs_175_gw": -35.353041459465345,
+        "avg_headroom_vs_175_gw": -31.457966812970596,
+        "closes_175_constant": false,
+        "compute_peak_capped_250": false
+      },
+      {
+        "array_kw": 300.0,
+        "eta": 0.8333333333333334,
+        "compute_kw_per_sunlit_sat": 250.0,
+        "avg_solar_gw": 246.07205689205043,
+        "avg_compute_gw": 205.06004741004202,
+        "firm_compute_gw": 199.49565505790665,
+        "max_constant_load_no_battery_gw": 199.49565505790665,
+        "min_headroom_vs_175_gw": 24.495655057906646,
+        "avg_headroom_vs_175_gw": 30.060047410042017,
+        "closes_175_constant": true,
+        "compute_peak_capped_250": false
+      },
+      {
+        "array_kw": 400.0,
+        "eta": 0.8333333333333334,
+        "compute_kw_per_sunlit_sat": 333.33333333333337,
+        "avg_solar_gw": 328.0960758560672,
+        "avg_compute_gw": 273.4133965467227,
+        "firm_compute_gw": 265.99420674387557,
+        "max_constant_load_no_battery_gw": 265.99420674387557,
+        "min_headroom_vs_175_gw": 90.99420674387557,
+        "avg_headroom_vs_175_gw": 98.41339654672271,
+        "closes_175_constant": true,
+        "compute_peak_capped_250": false
+      },
+      {
+        "array_kw": 400.0,
+        "eta": 0.8333333333333334,
+        "compute_kw_per_sunlit_sat": 250.0,
+        "avg_solar_gw": 328.0960758560672,
+        "avg_compute_gw": 205.06004741004202,
+        "firm_compute_gw": 199.49565505790665,
+        "max_constant_load_no_battery_gw": 199.49565505790665,
+        "min_headroom_vs_175_gw": 24.495655057906646,
+        "avg_headroom_vs_175_gw": 30.060047410042017,
+        "closes_175_constant": true,
+        "compute_peak_capped_250": true
+      }
+    ],
+    "efficiency_rows": [
+      {
+        "eta": 1.0,
+        "firm_210_gw": 167.57635024864157,
+        "firm_300_gw": 239.39478606948796,
+        "firm_400_gw": 319.19304809265066,
+        "array_needed_kw": 219.30302184927734,
+        "eta_needed_at_210": 1.044300104044178
+      },
+      {
+        "eta": 0.9,
+        "firm_210_gw": 150.81871522377742,
+        "firm_300_gw": 215.45530746253917,
+        "firm_400_gw": 287.27374328338556,
+        "array_needed_kw": 243.67002427697483,
+        "eta_needed_at_210": 1.044300104044178
+      },
+      {
+        "eta": 0.8333333333333334,
+        "firm_210_gw": 139.64695854053465,
+        "firm_300_gw": 199.49565505790665,
+        "firm_400_gw": 265.99420674387557,
+        "array_needed_kw": 263.1636262191328,
+        "eta_needed_at_210": 1.044300104044178
+      },
+      {
+        "eta": 0.8,
+        "firm_210_gw": 134.06108019891326,
+        "firm_300_gw": 191.51582885559037,
+        "firm_400_gw": 255.3544384741205,
+        "array_needed_kw": 274.1287773115967,
+        "eta_needed_at_210": 1.044300104044178
+      },
+      {
+        "eta": 0.75,
+        "firm_210_gw": 125.68226268648118,
+        "firm_300_gw": 179.54608955211597,
+        "firm_400_gw": 239.39478606948796,
+        "array_needed_kw": 292.4040291323698,
+        "eta_needed_at_210": 1.044300104044178
+      }
+    ]
+  },
+  "battery": {
+    "dod_usable": 0.8,
+    "spec_wh_per_kg": [
+      200.0,
+      250.0
+    ],
+    "starship_payload_t": 100.0,
+    "baseline_per_shell": [
+      {
+        "shell": "1",
+        "alt_km": 559.0,
+        "N": 83414,
+        "period_min": 95.68846371916428,
+        "worst_eclipse_min": 35.52659287792789,
+        "worst_eclipse_fraction": 0.3712735213535746,
+        "central_eclipse_min": 35.52659287792789,
+        "avg_eclipse_min": 33.873028188111,
+        "usable_175_kwh": 103.61922922728968,
+        "nameplate_175_kwh": 129.5240365341121,
+        "mass_175_200_t": 54020.58991728214,
+        "mass_175_250_t": 43216.471933825705,
+        "usable_250_kwh": 148.02747032469952,
+        "nameplate_250_kwh": 185.0343379058744,
+        "mass_250_200_t": 77172.27131040304,
+        "mass_250_250_t": 61737.817048322424
+      },
+      {
+        "shell": "2",
+        "alt_km": 575.0,
+        "N": 83414,
+        "period_min": 96.02004354226716,
+        "worst_eclipse_min": 23.32219159170094,
+        "worst_eclipse_fraction": 0.24288878375101675,
+        "central_eclipse_min": 35.486223826406174,
+        "avg_eclipse_min": 4.872283400513349,
+        "usable_175_kwh": 68.02305880912775,
+        "nameplate_175_kwh": 85.02882351140968,
+        "mass_175_200_t": 35462.97142190364,
+        "mass_175_250_t": 28370.377137522908,
+        "usable_250_kwh": 97.17579829875393,
+        "nameplate_250_kwh": 121.46974787344242,
+        "mass_250_200_t": 50661.38774557663,
+        "mass_250_250_t": 40529.110196461304
+      },
+      {
+        "shell": "3",
+        "alt_km": 702.0,
+        "N": 206411,
+        "period_min": 98.66547641004264,
+        "worst_eclipse_min": 35.221787362593695,
+        "worst_eclipse_fraction": 0.3569818810402932,
+        "central_eclipse_min": 35.221787362593695,
+        "avg_eclipse_min": 33.1772451625727,
+        "usable_175_kwh": 102.73021314089829,
+        "nameplate_175_kwh": 128.41276642612286,
+        "mass_175_200_t": 132529.03765391224,
+        "mass_175_250_t": 106023.23012312979,
+        "usable_250_kwh": 146.75744734414042,
+        "nameplate_250_kwh": 183.4468091801755,
+        "mass_250_200_t": 189327.196648446,
+        "mass_250_250_t": 151461.7573187568
+      },
+      {
+        "shell": "4",
+        "alt_km": 725.5,
+        "N": 206411,
+        "period_min": 99.15760779975115,
+        "worst_eclipse_min": 20.301644557094807,
+        "worst_eclipse_fraction": 0.20474116921108051,
+        "central_eclipse_min": 35.18223189845786,
+        "avg_eclipse_min": 3.57782000635676,
+        "usable_175_kwh": 59.21312995819319,
+        "nameplate_175_kwh": 74.01641244774149,
+        "mass_175_200_t": 76389.00854875385,
+        "mass_175_250_t": 61111.20683900307,
+        "usable_250_kwh": 84.5901856545617,
+        "nameplate_250_kwh": 105.7377320682021,
+        "mass_250_200_t": 109127.15506964833,
+        "mass_250_250_t": 87301.72405571866
+      },
+      {
+        "shell": "5",
+        "alt_km": 962.0,
+        "N": 210175,
+        "period_min": 104.15551187332728,
+        "worst_eclipse_min": 34.90419221536408,
+        "worst_eclipse_fraction": 0.33511613151893627,
+        "central_eclipse_min": 34.90419221536408,
+        "avg_eclipse_min": 32.28990056336708,
+        "usable_175_kwh": 101.80389396147856,
+        "nameplate_175_kwh": 127.2548674518482,
+        "mass_175_200_t": 133728.958833461,
+        "mass_175_250_t": 106983.16706676879,
+        "usable_250_kwh": 145.43413423068364,
+        "nameplate_250_kwh": 181.79266778835455,
+        "mass_250_200_t": 191041.3697620871,
+        "mass_250_250_t": 152833.09580966967
+      },
+      {
+        "shell": "6",
+        "alt_km": 984.5,
+        "N": 210175,
+        "period_min": 104.63525326516364,
+        "worst_eclipse_min": 16.698529449695982,
+        "worst_eclipse_fraction": 0.1595879871134736,
+        "central_eclipse_min": 34.887024360341584,
+        "avg_eclipse_min": 1.9844566287225793,
+        "usable_175_kwh": 48.704044228279955,
+        "nameplate_175_kwh": 60.88005528534994,
+        "mass_175_200_t": 63977.328097992126,
+        "mass_175_250_t": 51181.8624783937,
+        "usable_250_kwh": 69.57720604039993,
+        "nameplate_250_kwh": 86.97150755049991,
+        "mass_250_200_t": 91396.1829971316,
+        "mass_250_250_t": 73116.94639770527
+      }
+    ],
+    "fleet": {
+      "spec_200": {
+        "worst_175": {
+          "usable_175_gwh": 79.37726311572878,
+          "usable_250_gwh": 113.39609016532684,
+          "nameplate_175_gwh": 99.22157889466096,
+          "mass_175_t": 496107.8944733048,
+          "starship_100t_175": 4961.078944733048,
+          "nameplate_250_gwh": 141.74511270665855,
+          "mass_250_t": 708725.5635332926,
+          "starship_100t_250": 7087.255635332926
+        },
+        "central_175": {
+          "usable_175_gwh": 102.44498849686259,
+          "usable_250_gwh": 146.34998356694658,
+          "nameplate_175_gwh": 128.05623562107823,
+          "mass_175_t": 640281.1781053911,
+          "starship_100t_175": 6402.811781053911,
+          "nameplate_250_gwh": 182.9374794586832,
+          "mass_250_t": 914687.3972934161,
+          "starship_100t_250": 9146.873972934161
+        },
+        "average_175": {
+          "usable_175_gwh": 52.56464558416417,
+          "usable_250_gwh": 75.09235083452023,
+          "nameplate_175_gwh": 65.70580698020521,
+          "mass_175_t": 328529.034901026,
+          "starship_100t_175": 3285.29034901026,
+          "nameplate_250_gwh": 93.86543854315029,
+          "mass_250_t": 469327.1927157514,
+          "starship_100t_250": 4693.271927157514
+        }
+      },
+      "spec_250": {
+        "worst_175": {
+          "usable_175_gwh": 79.37726311572878,
+          "usable_250_gwh": 113.39609016532684,
+          "nameplate_175_gwh": 99.22157889466096,
+          "mass_175_t": 396886.3155786439,
+          "starship_100t_175": 3968.8631557864387,
+          "nameplate_250_gwh": 141.74511270665855,
+          "mass_250_t": 566980.4508266342,
+          "starship_100t_250": 5669.804508266342
+        },
+        "central_175": {
+          "usable_175_gwh": 102.44498849686259,
+          "usable_250_gwh": 146.34998356694658,
+          "nameplate_175_gwh": 128.05623562107823,
+          "mass_175_t": 512224.9424843129,
+          "starship_100t_175": 5122.249424843129,
+          "nameplate_250_gwh": 182.9374794586832,
+          "mass_250_t": 731749.9178347329,
+          "starship_100t_250": 7317.499178347329
+        },
+        "average_175": {
+          "usable_175_gwh": 52.56464558416417,
+          "usable_250_gwh": 75.09235083452023,
+          "nameplate_175_gwh": 65.70580698020521,
+          "mass_175_t": 262823.2279208208,
+          "starship_100t_175": 2628.232279208208,
+          "nameplate_250_gwh": 93.86543854315029,
+          "mass_250_t": 375461.75417260116,
+          "starship_100t_250": 3754.6175417260115
+        }
+      }
+    },
+    "thirty_deg_only_worst_usable_175_gwh": 51.24457382474485,
+    "thirty_deg_only_starship_100t_250": 2562.228691237242,
+    "sensitivity_batt_sens": [
+      {
+        "scenario": "baseline",
+        "worst_usable_175_gwh": 79.37726311572878,
+        "worst_usable_250_gwh": 113.39609016532684,
+        "nameplate_175_80pct_gwh": 99.22157889466096,
+        "mass_175_200_t": 496107.8944733048,
+        "mass_175_250_t": 396886.3155786439,
+        "starship_100t_250": 3968.8631557864387,
+        "per_shell_worst_min": {
+          "1": 35.52659287792789,
+          "2": 23.32219159170094,
+          "3": 35.221787362593695,
+          "4": 20.301644557094807,
+          "5": 34.90419221536408,
+          "6": 16.698529449695982
+        }
+      },
+      {
+        "scenario": "exact",
+        "worst_usable_175_gwh": 75.53494364923633,
+        "worst_usable_250_gwh": 107.9070623560519,
+        "nameplate_175_80pct_gwh": 94.4186795615454,
+        "mass_175_200_t": 472093.39780772704,
+        "mass_175_250_t": 377674.71824618167,
+        "starship_100t_250": 3776.747182461817,
+        "per_shell_worst_min": {
+          "1": 35.52659287792789,
+          "2": 21.2080794038485,
+          "3": 35.221787362593695,
+          "4": 18.208879726386364,
+          "5": 34.90419221536408,
+          "6": 13.324910138564299
+        }
+      },
+      {
+        "scenario": "spread20",
+        "worst_usable_175_gwh": 85.79297240758349,
+        "worst_usable_250_gwh": 122.56138915369071,
+        "nameplate_175_80pct_gwh": 107.24121550947936,
+        "mass_175_200_t": 536206.0775473968,
+        "mass_175_250_t": 428964.8620379174,
+        "starship_100t_250": 4289.648620379175,
+        "per_shell_worst_min": {
+          "1": 35.52659287792789,
+          "2": 26.664237435498485,
+          "3": 35.221787362593695,
+          "4": 24.269957440606685,
+          "5": 34.90419221536408,
+          "6": 21.940803338570632
+        }
+      },
+      {
+        "scenario": "literal_drift",
+        "worst_usable_175_gwh": 87.19716625662107,
+        "worst_usable_250_gwh": 124.56738036660153,
+        "nameplate_175_80pct_gwh": 108.99645782077634,
+        "mass_175_200_t": 544982.2891038817,
+        "mass_175_250_t": 435985.83128310536,
+        "starship_100t_250": 4359.858312831054,
+        "per_shell_worst_min": {
+          "1": 35.52659287792789,
+          "2": 23.32219159170094,
+          "3": 35.221787362593695,
+          "4": 33.29082463134439,
+          "5": 34.90419221536408,
+          "6": 16.698529449695982
+        }
+      },
+      {
+        "scenario": "literal_uniform",
+        "worst_usable_175_gwh": 88.3358541140732,
+        "worst_usable_250_gwh": 126.19407730581885,
+        "nameplate_175_80pct_gwh": 110.4198176425915,
+        "mass_175_200_t": 552099.0882129575,
+        "mass_175_250_t": 441679.27057036594,
+        "starship_100t_250": 4416.7927057036595,
+        "per_shell_worst_min": {
+          "1": 35.52659287792789,
+          "2": 23.32219159170094,
+          "3": 35.221787362593695,
+          "4": 35.18223189845786,
+          "5": 34.90419221536408,
+          "6": 16.698529449695982
+        }
+      },
+      {
+        "scenario": "all0600_exact",
+        "worst_usable_175_gwh": 75.53452796032292,
+        "worst_usable_250_gwh": 107.90646851474702,
+        "nameplate_175_80pct_gwh": 94.41815995040365,
+        "mass_175_200_t": 472090.7997520183,
+        "mass_175_250_t": 377672.6398016146,
+        "starship_100t_250": 3776.726398016146,
+        "per_shell_worst_min": {
+          "1": 35.52659287792789,
+          "2": 21.2080794038485,
+          "3": 35.221787362593695,
+          "4": 18.208189250039798,
+          "5": 34.90419221536408,
+          "6": 13.324910138564299
+        }
+      }
+    ]
+  },
+  "conical": {
+    "1": {
+      "cyl_mean": 0.6460071883130734,
+      "cone_mean": 0.6477384971795659,
+      "cyl_min": 0.6380968231568449,
+      "cone_min": 0.6397100028207213
+    },
+    "2": {
+      "cyl_mean": 0.9492576358062783,
+      "cone_mean": 0.9510783404418275,
+      "cyl_min": 0.8867282195544692,
+      "cone_min": 0.8887301594281016
+    },
+    "3": {
+      "cyl_mean": 0.6637400787817674,
+      "cone_mean": 0.6655058707066831,
+      "cyl_min": 0.6544108863325883,
+      "cone_min": 0.65603964344762
+    },
+    "4": {
+      "cyl_mean": 0.9639178435500104,
+      "cone_mean": 0.9656134528774352,
+      "cyl_min": 0.9046460129536323,
+      "cone_min": 0.9068903430118886
+    },
+    "5": {
+      "cyl_mean": 0.6899837540547737,
+      "cone_mean": 0.6917962352370493,
+      "cyl_min": 0.6784275899986643,
+      "cone_min": 0.6800684535962891
+    },
+    "6": {
+      "cyl_mean": 0.9810345591943039,
+      "cone_mean": 0.9825799646414236,
+      "cyl_min": 0.9314866716602772,
+      "cone_min": 0.9343597362922054
+    },
+    "fleet_cyl_mean": 0.8202401934326411,
+    "fleet_cone_mean": 0.8219566962031304,
+    "fleet_delta_pp": 0.1716502770489292
+  }
+}
