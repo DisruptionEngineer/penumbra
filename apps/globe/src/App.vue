@@ -348,7 +348,8 @@ const batteryLoadsRange = computed(
               <p class="data-small">
                 Orbit engine: <code>research/orbit-audit/orbit_audit.py</code> · build
                 <code>scripts/build-model.mjs</code> · dispatch <code>src/lib/dispatch.js</code>.
-                Earth imagery: Natural Earth II, rendered with CesiumJS.
+                Earth imagery: Natural Earth II, rendered with CesiumJS. Source:
+                <a href="https://github.com/DisruptionEngineer/penumbra" target="_blank" rel="noreferrer">github.com/DisruptionEngineer/penumbra</a>.
               </p>
             </div>
           </aside>

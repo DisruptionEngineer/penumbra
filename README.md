@@ -1,6 +1,7 @@
 # Penumbra — the orbital dispatch brief
 
 **Live:** https://penumbra-web.vercel.app
+**Source:** https://github.com/DisruptionEngineer/penumbra
 
 An interactive, reproducible briefing on power-aware scheduling for SpaceX's
 Starmind orbital-compute constellation. It models all 1,000,000 FCC-authorized
@@ -38,7 +39,7 @@ yield. With the published 250 kW compute ceiling, 400 kW is identical to
   dispatch needs none of that compute storage.
 
 Read the full definitions, assumption ledger, 97.2° sensitivity, and source list
-on the page at `/method`. `docs/MODEL.md` mirrors the method in the repo.
+on the page at `#method`. `docs/MODEL.md` mirrors the method in the repo.
 
 ## What is in this repo
 
